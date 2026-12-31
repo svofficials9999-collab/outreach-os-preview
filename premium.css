@@ -1,0 +1,325 @@
+/* ============================================================
+   OUTREACH OS — "FIELD CONSOLE" (design layer v3)
+   Warm charcoal-plum, ember accent, energetic but disciplined.
+   Built for one thumb on a phone, one glance on a desk.
+   ============================================================ */
+
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:400 800;font-display:swap;src:url('bricolage-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Baloo Tammudu 2';font-style:normal;font-weight:400 800;font-display:swap;src:url('baloo-telugu.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0B82-0BFA,U+200C-200D,U+20B9,U+25CC}
+
+:root{
+  --ink:#F6F3F8; --ink-2:#B4ACC0; --ink-3:#7C7488;
+  --bg:#100E15;
+  --s1:#17141E; --s2:#1C1826; --s3:#241F30; --s4:#2C2639;
+  --line:rgba(255,255,255,.075); --line-2:rgba(255,255,255,.145);
+  --ember:#FF6B3D; --ember-2:#E4522A; --ember-soft:rgba(255,107,61,.13);
+  --gold:#FFB27A; --gold-2:#E4522A; --gold-soft:rgba(255,178,122,.12);
+  --accent:#FF8A5C; --accent-soft:rgba(255,107,61,.13);
+  --green:#2FD07A; --green-2:#149A55; --green-soft:rgba(47,208,122,.13);
+  --danger:#FF8080; --danger-soft:rgba(255,110,110,.12);
+  --warn:#FFC24B;
+  --r-1:9px; --r-2:12px; --r-3:16px; --r-4:20px; --r-pill:999px;
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px; --sp-7:32px;
+  --t-xs:10.5px; --t-sm:12px; --t-base:14px; --t-md:15.5px; --t-lg:18px; --t-xl:23px;
+  --e1:0 1px 0 rgba(255,255,255,.035) inset;
+  --e2:0 16px 38px -26px rgba(0,0,0,.9);
+  --e3:0 26px 60px -30px rgba(0,0,0,.95);
+  --safe-b:env(safe-area-inset-bottom,0px);
+  --font:'Inter','Noto Sans Telugu',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --f-display:'Bricolage Grotesque','Inter',sans-serif;
+  --f-te-display:'Baloo Tammudu 2','Noto Sans Telugu',sans-serif;
+}
+
+html{background:var(--bg)}
+body{
+  font-family:var(--font); font-size:var(--t-base); line-height:1.55; color:var(--ink);
+  background:
+    radial-gradient(120% 60% at 88% -14%, rgba(255,107,61,.13) 0%, rgba(16,14,21,0) 58%) no-repeat,
+    radial-gradient(90% 50% at -10% 8%, rgba(120,96,255,.10) 0%, rgba(16,14,21,0) 55%) no-repeat,
+    linear-gradient(180deg,#141119 0%, #100E15 52%, #0D0B11 100%);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{display:none}
+body::after{opacity:.03}
+::selection{background:var(--ember); color:#150C08}
+
+/* ---------- shell ---------- */
+.wrap{max-width:540px; padding:0 var(--sp-4) calc(108px + var(--safe-b))}
+header.top{
+  background:linear-gradient(180deg, rgba(20,17,25,.97), rgba(20,17,25,.80));
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(18px) saturate(140%); -webkit-backdrop-filter:blur(18px) saturate(140%);
+}
+.top-in{max-width:540px; padding:12px var(--sp-4); gap:12px}
+.mark{
+  width:38px;height:38px;border-radius:12px;
+  background:linear-gradient(155deg,#FF8A5C,#C43E1B 78%);
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 1px 0 rgba(255,255,255,.22) inset, 0 10px 22px -14px rgba(255,107,61,.9);
+}
+.mark svg{width:19px;height:19px;color:#20100A}
+.brand b{
+  font-family:var(--f-display); font-size:15px; font-weight:700; letter-spacing:.11em;
+  background:none; -webkit-text-fill-color:currentColor; color:var(--ink);
+}
+.brand span{
+  font-family:'Inter',sans-serif; font-size:9px; letter-spacing:.19em; color:var(--ink-3); margin-top:3px;
+}
+body.te .brand b{font-family:var(--f-te-display); letter-spacing:.04em}
+body.te .brand span{font-family:'Noto Sans Telugu',sans-serif; letter-spacing:0; font-size:10px}
+
+.seg{padding:3px; gap:2px; background:rgba(255,255,255,.05); border:1px solid var(--line); border-radius:9px}
+.seg button{
+  min-width:40px; height:30px; min-height:30px; border-radius:6px; font-size:10.5px; font-weight:600;
+  letter-spacing:.06em; color:var(--ink-3); padding:0 9px; line-height:1;
+}
+.seg button.on{background:var(--ink); color:#141119; box-shadow:none}
+body.te .seg button{letter-spacing:0; font-size:12px}
+
+/* ---------- hero + section heads ---------- */
+.hero{padding:22px 2px 6px}
+.hero h1{
+  font-family:var(--f-display); font-size:clamp(21px,5.6vw,26px); font-weight:700;
+  letter-spacing:-.025em; line-height:1.14; color:var(--ink);
+}
+.hero p{margin:8px 0 0; font-size:12.5px; color:var(--ink-2); line-height:1.55; max-width:46ch}
+body.te .hero h1{font-family:var(--f-te-display); font-size:clamp(20px,5.2vw,24px); line-height:1.5; letter-spacing:0}
+body.te .hero p{font-size:13px; line-height:1.7}
+
+.sec{margin:26px 2px 10px; padding-bottom:8px; border-bottom:1px solid var(--line)}
+.sec h2{
+  font-family:'Inter',sans-serif; font-size:9.5px; font-weight:600; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--ink-3);
+}
+.sec span{font-family:'Inter',sans-serif; font-size:9.5px; letter-spacing:.06em; color:var(--ember)}
+body.te .sec h2{font-family:'Noto Sans Telugu',sans-serif; font-size:11.5px; letter-spacing:0; text-transform:none; color:var(--ink-2)}
+
+/* ---------- stat strip ---------- */
+.stats{gap:0; margin:18px 0 4px; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--s1)}
+.stat{
+  border-radius:0; border:0; border-right:1px solid var(--line); padding:12px 6px 11px;
+  background:none; box-shadow:none; text-align:center;
+}
+.stat:last-child{border-right:0}
+.stat b{font-family:var(--f-display); font-size:19px; font-weight:700; letter-spacing:-.02em; font-variant-numeric:tabular-nums; color:var(--ink)}
+.stat span{font-size:9px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-3); margin-top:4px}
+.stat.due b{color:var(--ember)} .stat.late b{color:var(--danger)} .stat.won b{color:var(--green)}
+.stat::after{display:none}
+body.te .stat b{font-family:var(--f-te-display); font-size:18px}
+body.te .stat span{font-family:'Noto Sans Telugu',sans-serif; font-size:9.5px; letter-spacing:0; text-transform:none}
+
+/* ---------- cards ---------- */
+.card{
+  border-radius:var(--r-4); padding:16px; margin-bottom:12px;
+  background:linear-gradient(180deg,#1D1927 0%, #171420 100%);
+  border:1px solid var(--line);
+  box-shadow:0 1px 0 rgba(255,255,255,.035) inset, var(--e2);
+}
+.card.late{border-color:rgba(255,128,128,.30)}
+.card.late::before{background:linear-gradient(180deg,var(--danger),rgba(255,128,128,.15)); width:3px}
+.card.today{border-color:rgba(255,107,61,.34)}
+.card.today::before{background:linear-gradient(180deg,var(--ember),rgba(255,107,61,.15)); width:3px}
+.who b{font-size:15px; font-weight:600; letter-spacing:-.01em}
+.who small{font-size:11.5px; color:var(--ink-3); margin-top:3px}
+body.te .who b{font-family:'Noto Sans Telugu',sans-serif; font-size:15.5px}
+body.te .who small{font-family:'Noto Sans Telugu',sans-serif; font-size:12px}
+
+.badge{
+  font-size:9.5px; font-weight:600; letter-spacing:.07em; text-transform:uppercase;
+  padding:5px 9px; border-radius:6px; border:1px solid transparent;
+}
+.badge .dot{width:4px;height:4px}
+.b-new{color:#9EC5FF; background:rgba(90,150,255,.12); border-color:rgba(90,150,255,.24)}
+.b-first{color:#6FE3D6; background:rgba(45,212,191,.11); border-color:rgba(45,212,191,.22)}
+.b-visit{color:#FFC24B; background:rgba(255,194,75,.11); border-color:rgba(255,194,75,.24)}
+.b-after{color:#C4B5FD; background:rgba(167,139,250,.12); border-color:rgba(167,139,250,.24)}
+.b-price{color:#FF9E6B; background:rgba(255,107,61,.12); border-color:rgba(255,107,61,.26)}
+.b-won{color:#7EE2A8; background:var(--green-soft); border-color:rgba(47,208,122,.26)}
+.b-lost{color:#FFA6A6; background:var(--danger-soft); border-color:rgba(255,128,128,.24)}
+.b-dormant{color:#A8A0B4; background:rgba(168,160,180,.10); border-color:rgba(168,160,180,.20)}
+body.te .badge{font-family:'Noto Sans Telugu',sans-serif; letter-spacing:0; text-transform:none; font-size:10.5px}
+
+.meta{margin-top:12px; gap:6px 14px; font-size:10.5px; color:var(--ink-3); letter-spacing:.01em}
+.meta svg{width:12px;height:12px;opacity:.65}
+.meta .due{color:var(--ember)} .meta .over{color:var(--danger)}
+body.te .meta{font-family:'Noto Sans Telugu',sans-serif; font-size:11.5px; letter-spacing:0; line-height:1.6}
+
+/* the ready-to-send message */
+.msg{
+  margin-top:14px; padding:12px 13px 12px 14px; border-radius:12px;
+  background:rgba(10,8,14,.55); border:1px solid var(--line);
+  font-size:12.5px; line-height:1.62; color:#E2DDE8;
+}
+.msg::before{background:linear-gradient(180deg,var(--ember),rgba(255,107,61,.1)); width:2px}
+.msg .why{
+  font-family:'Inter',sans-serif; font-size:8.5px; letter-spacing:.15em; color:var(--ember);
+  font-weight:600; margin-bottom:8px;
+}
+.msg .why svg{width:11px;height:11px}
+.fade{background:linear-gradient(180deg,transparent,rgba(16,14,21,.94))}
+body.te .msg{font-family:'Noto Sans Telugu',sans-serif; font-size:13.5px; line-height:1.8}
+body.te .msg .why{font-family:'Noto Sans Telugu',sans-serif; font-size:10px; letter-spacing:0; text-transform:none}
+
+/* actions */
+.acts{grid-template-columns:1.6fr 1fr 46px; gap:8px; margin-top:14px}
+.btn{
+  min-height:46px; border-radius:11px; font-size:12px; font-weight:600; letter-spacing:.02em;
+  transition:transform .14s ease, filter .14s ease;
+}
+.btn svg{width:16px;height:16px}
+.btn.wa{
+  background:linear-gradient(180deg,#33DE84,#12A056); color:#03200F;
+  box-shadow:0 1px 0 rgba(255,255,255,.24) inset, 0 12px 24px -16px rgba(47,208,122,.9);
+}
+.btn.gold{
+  background:linear-gradient(180deg,#FF8A5C,#D84A22); color:#1E0D05;
+  box-shadow:0 1px 0 rgba(255,255,255,.26) inset, 0 12px 24px -16px rgba(255,107,61,.9);
+}
+.btn.ghost{background:var(--s3); border:1px solid var(--line-2); color:var(--ink)}
+.btn.quiet{background:rgba(255,255,255,.045); border:1px solid var(--line); color:var(--ink-2)}
+.btn.danger{background:var(--danger-soft); border:1px solid rgba(255,128,128,.3); color:#FFB3B3}
+.btn.small{min-height:44px; border-radius:9px; font-size:11px}
+.btn.tall{min-height:70px; border-radius:13px}
+body.te .btn{font-family:'Noto Sans Telugu',sans-serif; font-size:12.5px; letter-spacing:0}
+.icon-btn{width:46px; min-height:46px; border-radius:11px; background:var(--s3); border:1px solid var(--line-2)}
+.icon-btn.sm{width:44px; border-radius:9px}
+
+/* ---------- board ---------- */
+.board{gap:12px; padding:2px 2px 14px}
+.col{flex:0 0 74%; max-width:310px}
+.col-h span{font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-2)}
+.col-h em{font-size:9.5px; color:var(--ink-2); background:rgba(255,255,255,.05); border:1px solid var(--line); padding:2px 7px; border-radius:5px}
+.mini{
+  border-radius:13px; padding:13px;
+  background:linear-gradient(180deg,#1D1927,#171420); border:1px solid var(--line);
+  box-shadow:0 1px 0 rgba(255,255,255,.03) inset;
+}
+.mini b{font-size:13.5px; font-weight:600; letter-spacing:-.01em}
+.mini small{font-size:10.5px; color:var(--ink-3); margin-top:4px}
+.mini-empty{border-radius:13px; border:1px dashed var(--line-2); color:var(--ink-3); font-size:11px; padding:16px}
+
+/* ---------- forms ---------- */
+input[type=text],input[type=tel],input[type=date],textarea,select{
+  min-height:46px; background:#141119; border:1px solid var(--line); border-radius:10px;
+  padding:12px 13px; font-size:13.5px; color:var(--ink);
+}
+input:focus,textarea:focus,select:focus{
+  border-color:rgba(255,107,61,.55); box-shadow:0 0 0 3px rgba(255,107,61,.13); outline:none;
+}
+input::placeholder,textarea::placeholder{color:#6A6278}
+textarea.mono{font-size:11.5px}
+label.f{
+  font-family:'Inter',sans-serif; font-size:9px; font-weight:600; letter-spacing:.13em;
+  text-transform:uppercase; color:var(--ink-3); margin:16px 0 6px;
+}
+body.te label.f{font-family:'Noto Sans Telugu',sans-serif; font-size:11px; letter-spacing:0; text-transform:none}
+.search{margin:16px 0}
+.search .inp svg{width:15px;height:15px;color:var(--ink-3)}
+.chip-btn{
+  min-height:36px; border-radius:7px; border:1px solid var(--line); background:var(--s1);
+  color:var(--ink-2); font-size:10.5px; font-weight:600; letter-spacing:.05em; text-transform:uppercase;
+}
+.chip-btn.on{background:var(--ink); color:#141119; border-color:var(--ink)}
+body.te .chip-btn{font-family:'Noto Sans Telugu',sans-serif; font-size:11.5px; letter-spacing:0; text-transform:none}
+
+/* ---------- sheets ---------- */
+.sheet-bg{background:rgba(8,6,12,.72); backdrop-filter:blur(8px)}
+.sheet-in{background:linear-gradient(180deg,#181420 0%, #100E15 46%, #0C0A10 100%)}
+.sheet-bar{background:rgba(16,14,21,.96); border-bottom:1px solid var(--line); padding:12px var(--sp-4)}
+.sheet-bar b{font-family:var(--f-display); font-size:15px; font-weight:700; letter-spacing:-.01em}
+body.te .sheet-bar b{font-family:var(--f-te-display); font-size:16px}
+
+/* ---------- bottom tabs ---------- */
+nav.tabs{
+  background:rgba(16,14,21,.94); border-top:1px solid var(--line);
+  backdrop-filter:blur(20px) saturate(150%); -webkit-backdrop-filter:blur(20px) saturate(150%);
+  padding:6px 6px calc(8px + var(--safe-b));
+}
+.tabs-in{max-width:540px; gap:0}
+.tabs button{
+  font-family:'Inter',sans-serif; font-size:9.5px; font-weight:600; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--ink-3); min-height:54px; border-radius:10px;
+}
+.tabs button svg{width:20px;height:20px;stroke-width:1.7}
+.tabs button.on{color:var(--ember); background:rgba(255,107,61,.09)}
+.tabs button.add .fab{
+  width:52px;height:52px;border-radius:16px;
+  background:linear-gradient(160deg,#FF8A5C,#D84A22); color:#1E0D05;
+  box-shadow:0 1px 0 rgba(255,255,255,.3) inset, 0 14px 26px -14px rgba(255,107,61,.95);
+}
+.tabs button.add .fab svg{width:23px;height:23px;stroke-width:2.2}
+body.te .tabs button{font-family:'Noto Sans Telugu',sans-serif; font-size:10px; letter-spacing:0; text-transform:none}
+
+/* ---------- misc ---------- */
+.empty{padding:44px 16px; color:var(--ink-3); font-size:12px; line-height:1.7}
+.empty .art{color:rgba(255,107,61,.4); width:56px;height:56px}
+.empty b{font-family:var(--f-display); font-size:15px; color:var(--ink); font-weight:700}
+body.te .empty b{font-family:var(--f-te-display)}
+.hint{background:rgba(255,107,61,.06); border:1px solid rgba(255,107,61,.18); border-radius:12px; font-size:11.5px; line-height:1.6; color:var(--ink-2)}
+.hint svg{color:var(--ember)}
+.hint b{color:var(--ink)}
+body.te .hint{font-family:'Noto Sans Telugu',sans-serif; font-size:12px; line-height:1.75}
+.steps li{font-size:11.5px; color:var(--ink-2); line-height:1.6}
+.steps li::before{background:var(--s3); border:1px solid rgba(255,107,61,.32); color:var(--ember); font-size:9.5px}
+.hist{border-left:1px solid var(--line-2)}
+.hist li{font-size:11px; color:var(--ink-3)}
+.pill{font-size:9.5px; letter-spacing:.07em; text-transform:uppercase; color:var(--ember); background:var(--ember-soft); border:1px solid rgba(255,107,61,.26); border-radius:5px; padding:3px 8px}
+footer.credit{
+  color:#5E5769; font-family:'Inter',sans-serif; font-size:9.5px; letter-spacing:.14em;
+  text-transform:uppercase; padding:26px 0 10px;
+}
+.toast{
+  background:#221D2E; border:1px solid var(--line-2); border-radius:10px;
+  font-size:12px; box-shadow:var(--e3);
+}
+.toast button{color:var(--ember)}
+:where(button,a,input,select,textarea):focus-visible{outline:2px solid var(--ember); outline-offset:2px}
+
+/* ============================================================
+   DESKTOP — the console gets a rail
+   ============================================================ */
+@media(min-width:1000px){
+  header.top{position:fixed; left:0; top:0; bottom:auto; width:248px; z-index:50;
+    border-right:1px solid var(--line); border-bottom:0;
+    background:linear-gradient(180deg,#161320,#100E15 70%); backdrop-filter:none}
+  .top-in{flex-direction:column; align-items:stretch; gap:18px; max-width:none; padding:26px 20px 18px; border-bottom:1px solid var(--line)}
+  .top-in .mark{width:44px;height:44px;border-radius:14px}
+  .brand b{font-size:17px; letter-spacing:.12em}
+  .seg{width:100%; margin-top:4px}
+  .seg button{flex:1; min-height:38px}
+
+  nav.tabs{position:fixed; left:0; bottom:0; top:auto; right:auto; width:248px; height:auto;
+    padding:0 14px 22px; border-top:0; border-right:1px solid var(--line);
+    background:transparent; backdrop-filter:none; display:flex; flex-direction:column; justify-content:flex-end}
+  .tabs-in{display:flex; flex-direction:column; gap:4px; max-width:none; width:100%}
+  .tabs button{
+    flex-direction:row; justify-content:flex-start; gap:12px; min-height:48px; padding:0 14px;
+    font-size:11px; border-radius:10px; text-transform:uppercase; letter-spacing:.09em;
+  }
+  .tabs button svg{width:19px;height:19px}
+  .tabs button.add{order:-1; margin-bottom:10px; justify-content:flex-start; padding:0 14px;
+    background:linear-gradient(180deg,#FF8A5C,#D84A22); color:#1E0D05}
+  .tabs button.add .fab{width:26px;height:26px;border-radius:8px;margin:0;background:none;box-shadow:none;color:inherit}
+  .tabs button.add .fab svg{width:18px;height:18px}
+  .tabs button.add:active .fab{transform:none}
+
+  main.wrap{margin-left:248px; max-width:1120px; padding:28px 32px 56px; min-height:100vh}
+  .hero{padding-top:6px}
+  .hero h1{font-size:34px}
+  .stats{max-width:640px}
+  #view-today .card{max-width:none}
+  #view-today{display:grid; grid-template-columns:1fr 1fr; gap:14px; align-content:start}
+  #view-today > *{grid-column:1/-1}
+  #view-today .card{grid-column:auto}
+  #view-today .card + .card{margin-top:0}
+  #view-leads .card,#view-board{max-width:none}
+  .board{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; overflow:visible}
+  .col{flex:none; max-width:none; width:auto}
+  .sheet-in .inner{max-width:720px; padding-bottom:48px}
+  footer.credit{margin-top:32px; text-align:left}
+}
+@media(min-width:1400px){
+  main.wrap{max-width:1240px}
+  #view-today{grid-template-columns:repeat(3,1fr)}
+}
